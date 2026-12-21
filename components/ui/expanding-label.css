@@ -1,0 +1,26 @@
+.expanding-label {
+  display: grid;
+  grid-template-columns: 0fr;
+  opacity: 0;
+  transition-property: grid-template-columns, opacity;
+  transition-duration: var(--label-duration, 280ms);
+  transition-timing-function: var(--label-ease, cubic-bezier(0.22, 1, 0.36, 1));
+}
+.expanding-label[data-visible] {
+  grid-template-columns: 1fr;
+  opacity: 1;
+}
+.expanding-label > span {
+  min-width: 0;
+  overflow: hidden;
+}
+.expanding-label > span > span {
+  display: block;
+  white-space: nowrap;
+  padding-inline-start: 5px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .expanding-label {
+    transition: none;
+  }
+}

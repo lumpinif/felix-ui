@@ -1,0 +1,33 @@
+[data-split] {
+  --pane-gap: 8px;
+  --pane-separator: light-dark(rgb(0 0 0 / 0.09), rgb(255 255 255 / 0.1));
+  --pane-sidebar: light-dark(#fafafc, #232323);
+  --pane-grouped: light-dark(#f4f4f6, #161616);
+  background: var(--card);
+}
+[data-split="flat"] > [data-sidebar] {
+  background: var(--pane-sidebar);
+}
+[data-split="inset"] {
+  background: var(--pane-grouped);
+}
+[data-split] .inset-panel {
+  background: var(--card);
+  border-radius: 12px;
+  box-shadow:
+    0 0 0 0.5px var(--pane-separator),
+    0 1px 3px light-dark(#0000000d, #0000004d);
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-split],
+  [data-split] > [data-pane],
+  [data-split] > [data-pane] > div {
+    transition:
+      background-color 280ms cubic-bezier(0.32, 0.72, 0, 1),
+      border-radius 280ms cubic-bezier(0.32, 0.72, 0, 1),
+      box-shadow 280ms cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  [data-split] > [data-pane] {
+    transition-property: padding, background-color, border-color;
+  }
+}

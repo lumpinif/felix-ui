@@ -1,0 +1,51 @@
+:where([data-slot="sidebar"]) {
+  position: relative;
+  isolation: isolate;
+  font-size: 13px;
+}
+[data-slot="sidebar"] > .selection-highlight {
+  background: var(--sidebar-selection, light-dark(#e5e5e8, #353535));
+}
+[data-slot="sidebar"][data-variant="accent"] {
+  --sidebar-selection: color-mix(in srgb, var(--primary) 13%, transparent);
+}
+[data-slot="sidebar"] [data-sidebar-group] > :is(button, a) {
+  position: relative;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  text-align: start;
+  gap: 8px;
+  padding: 7px var(--sidebar-padding, 10px);
+  border-radius: 9px;
+}
+[data-slot="sidebar"][data-size="compact"]
+  [data-sidebar-group]
+  > :is(button, a) {
+  padding-block: 4px;
+}
+[data-slot="sidebar"][data-variant="accent"]
+  :is([aria-current="page"], [aria-pressed="true"]) {
+  color: var(--link);
+  font-weight: 550;
+}
+[data-sidebar-label] {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+[data-slot="sidebar"][data-collapsible] {
+  container-type: inline-size;
+}
+[data-collapsible] [data-sidebar-group] > :is(button, a) {
+  --sidebar-padding: clamp(0px, 50cqi - 10px, 7px);
+}
+[data-collapsible] [data-sidebar-label] {
+  opacity: clamp(0, (100cqi - 50px) / 24px, 1);
+}
+@container (max-width:50px) {
+  [data-collapsible] [data-sidebar-label] {
+    display: none;
+  }
+}

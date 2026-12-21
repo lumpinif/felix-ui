@@ -1,0 +1,156 @@
+:root {
+  --felix-font-text: "Inter Variable", sans-serif;
+
+  --felix-tooltip: light-dark(rgb(28 28 30 / 0.94), rgb(68 68 72 / 0.96));
+  --felix-tooltip-label: rgb(255 255 255 / 0.94);
+  --felix-shadow-tooltip:
+    0 0 0 0.5px light-dark(transparent, rgb(255 255 255 / 0.1)),
+    0 0 0 1px light-dark(transparent, rgb(0 0 0 / 0.4)),
+    0 4px 12px light-dark(rgb(0 0 0 / 0.16), rgb(0 0 0 / 0.36));
+}
+
+.felix-hint {
+  /* Damped spring sampled at 18 ms intervals, mass 1, k 400, damping 31. */
+  --travel: 450ms
+    linear(
+      0,
+      0.0537,
+      0.1774,
+      0.3291,
+      0.4818,
+      0.6201,
+      0.7366,
+      0.8292,
+      0.8989,
+      0.9488,
+      0.9824,
+      1.0033,
+      1.015,
+      1.0202,
+      1.0212,
+      1.0197,
+      1.0169,
+      1.0136,
+      1.0104,
+      1.0076,
+      1.0052,
+      1.0033,
+      1.0019,
+      1.0009,
+      1.0003,
+      1
+    );
+  width: var(--positioner-width);
+  height: var(--positioner-height);
+  max-width: calc(100vw - 16px);
+  z-index: var(--z-tooltip, 70);
+  pointer-events: none;
+  transition:
+    transform var(--travel),
+    top var(--travel),
+    left var(--travel);
+}
+.felix-hint-body {
+  position: relative;
+  width: var(--popup-width, auto);
+  height: var(--popup-height, auto);
+  max-width: calc(100vw - 16px);
+  border-radius: 999px;
+  background: var(--felix-tooltip);
+  box-shadow: var(--felix-shadow-tooltip);
+  color: var(--felix-tooltip-label);
+  font: 400 12px/16px var(--felix-font-text);
+  letter-spacing: normal;
+  -webkit-font-smoothing: antialiased;
+  transform-origin: center bottom;
+  transition:
+    width var(--travel),
+    height var(--travel),
+    scale var(--travel),
+    opacity var(--travel),
+    filter 150ms ease-out;
+}
+.felix-hint-body[data-side="bottom"] {
+  transform-origin: center top;
+}
+.felix-hint-body:is([data-starting-style], [data-ending-style]) {
+  scale: 0.7;
+  opacity: 0;
+  filter: blur(3px);
+}
+.felix-hint-arrow {
+  width: 10px;
+  height: 5px;
+  color: var(--felix-tooltip);
+  transition: left var(--travel);
+}
+.felix-hint-arrow[data-side="top"] {
+  bottom: -5px;
+  rotate: 180deg;
+}
+.felix-hint-arrow[data-side="bottom"] {
+  top: -5px;
+}
+.felix-hint-window {
+  --shift: 40px;
+  position: relative;
+  overflow: clip;
+  border-radius: inherit;
+  width: 100%;
+  height: 100%;
+  padding: 3px 8px;
+}
+.felix-hint-label {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+}
+.felix-hint-label kbd {
+  font: inherit;
+  margin-left: 6px;
+  color: rgb(255 255 255/0.56);
+  padding: 0;
+  background: none;
+}
+.felix-hint-window[data-activation-direction~="left"] {
+  --shift: -40px;
+}
+.felix-hint-window :is([data-current], [data-previous]) {
+  width: calc(var(--popup-width) - 16px);
+  transition:
+    opacity 340ms,
+    translate 340ms,
+    filter 340ms;
+  transition-timing-function: cubic-bezier(0.25, 0.1, 0.35, 1);
+}
+.felix-hint-window [data-previous] {
+  transition-duration: 130ms;
+  transition-timing-function: ease-out;
+}
+.felix-hint-window[data-activation-direction]
+  [data-current][data-starting-style] {
+  opacity: 0;
+  translate: var(--shift);
+  filter: blur(6px);
+}
+.felix-hint-window [data-previous][data-ending-style] {
+  opacity: 0;
+  translate: calc(-1 * var(--shift));
+  filter: blur(6px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .felix-hint,
+  .felix-hint-arrow,
+  .felix-hint-window :is([data-current], [data-previous]) {
+    transition: none;
+  }
+  .felix-hint-body {
+    transition: opacity 100ms;
+  }
+  .felix-hint-body:is([data-starting-style], [data-ending-style]) {
+    scale: 1;
+    filter: none;
+  }
+}
