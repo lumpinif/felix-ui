@@ -1,7 +1,7 @@
 import { readFileSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { dirname, relative, join } from "node:path";
 import { parse } from "@babel/parser";
-import { registryItemSchema } from "shadcn/schema";
+import { registryItemSchema, registrySchema } from "shadcn/schema";
 import { catalog } from "../lib/catalog.ts";
 
 const read = (path) => readFileSync(path, "utf8");
@@ -98,10 +98,21 @@ function build({ slug, name, description }) {
     files: [...files.values()],
   });
 }
+const index = [];
 for (const item of catalog) {
   const result = build(item);
+  const { name, title, description, type } = result;
+  index.push({ name, title, description, type });
   writeFileSync(
     output + "/" + item.slug + ".json",
     JSON.stringify(result, null, 2) + "\n",
   );
 }
+
+const registry = registrySchema.parse({
+  $schema: "https://ui.shadcn.com/schema/registry.json",
+  name: "felix-ui",
+  homepage: "https://felix-ui.nbr8rcs5kh.workers.dev",
+  items: index,
+});
+writeFileSync(output + "/registry.json", JSON.stringify(registry, null, 2) + "\n");

@@ -1,4 +1,4 @@
-<a href="#components">
+<a href="https://felix-ui.nbr8rcs5kh.workers.dev/components">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./docs/images/overview-dark.png">
     <img src="./docs/images/overview-light.png" width="100%" alt="Felix UI — Compact React components built on Base UI. Browse the component gallery.">
@@ -6,8 +6,8 @@
 </a>
 
 <p align="center">
-  <a href="#quick-start"><strong>Quick start</strong></a> &nbsp; · &nbsp;
-  <a href="#playground">Playground</a> &nbsp; · &nbsp;
+  <a href="https://felix-ui.nbr8rcs5kh.workers.dev"><strong>Website</strong></a> &nbsp; · &nbsp;
+  <a href="https://felix-ui.nbr8rcs5kh.workers.dev/components">Playground</a> &nbsp; · &nbsp;
   <a href="#installation">Installation</a> &nbsp; · &nbsp;
   <a href="#components">Components</a> &nbsp; · &nbsp;
   <a href="./LICENSE">MIT</a>
@@ -19,20 +19,17 @@
 
 ## Quick start
 
-Run the playground and its component registry together with **Node.js 24** and **pnpm 12**.
+Open [the component catalog](https://felix-ui.nbr8rcs5kh.workers.dev/components) and press <kbd>⌘</kbd> <kbd>K</kbd> or <kbd>Ctrl</kbd> <kbd>K</kbd> to search. In a [shadcn project](https://ui.shadcn.com/docs/installation), install a component directly from the [public registry](https://felix-ui.nbr8rcs5kh.workers.dev/r/registry.json).
 
 ```sh
-git clone https://github.com/lumpinif/felix-ui.git
-cd felix-ui
-pnpm install --frozen-lockfile
-pnpm dev -p 3418
+npx shadcn@latest add https://felix-ui.nbr8rcs5kh.workers.dev/r/button.json
 ```
 
-Open [the component catalog](http://localhost:3418/components). Press <kbd>⌘</kbd> <kbd>K</kbd> or <kbd>Ctrl</kbd> <kbd>K</kbd> to search.
+[Import the shared theme](#installation) once per project.
 
 ## Playground
 
-Try [Sidebar](http://localhost:3418/components/sidebar). Switch folders, drag the divider to collapse the labels, then compare **Flat**, **Floating**, and **Inset** layouts. Open **Code** to inspect the example or **Reset** to start over.
+Try [Sidebar](https://felix-ui.nbr8rcs5kh.workers.dev/components/sidebar). Switch folders, drag the divider to collapse the labels, then compare **Flat**, **Floating**, and **Inset** layouts. Open **Code** to inspect the example or **Reset** to start over.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./docs/images/playground-dark.png">
@@ -41,10 +38,10 @@ Try [Sidebar](http://localhost:3418/components/sidebar). Switch folders, drag th
 
 ## Installation
 
-Keep the local playground running. In a **React 19** project with **Tailwind CSS 4** and [shadcn configured](https://ui.shadcn.com/docs/installation), run the following command to install the toolbar.
+In a **React 19** project with **Tailwind CSS 4** and [shadcn configured](https://ui.shadcn.com/docs/installation), run the following command to install the toolbar.
 
 ```sh
-pnpm dlx shadcn@latest add http://localhost:3418/r/toolbar.json
+pnpm dlx shadcn@latest add https://felix-ui.nbr8rcs5kh.workers.dev/r/toolbar.json
 ```
 
 The CLI adds the component, a working example, shared utilities, and license files under your components directory. With the default aliases, import the theme once in `app/globals.css`. Adjust the relative path if your folders differ.
@@ -86,6 +83,17 @@ Each link opens the source for a working example. Use the filename without `.tsx
 
 ## Development
 
+Run the playground and its component registry together with **Node.js 24** and **pnpm 12**.
+
+```sh
+git clone https://github.com/lumpinif/felix-ui.git
+cd felix-ui
+pnpm install --frozen-lockfile
+pnpm dev -p 3418
+```
+
+Open [the component catalog](http://localhost:3418/components). Press <kbd>⌘</kbd> <kbd>K</kbd> or <kbd>Ctrl</kbd> <kbd>K</kbd> to search.
+
 `pnpm dev` and `pnpm build` generate the registry in `public/r`. Run `pnpm registry` after editing components while the server is running. Check your changes with `pnpm typecheck` and `pnpm build`.
 
 <details>
@@ -101,17 +109,19 @@ Each link opens the source for a working example. Use the filename without `.tsx
 <details>
 <summary><strong>Host the registry</strong></summary>
 
-Serve the production build over HTTPS, including the generated `/r/*.json` files. Install commands use the current site origin. To use a local alias, merge this entry into the consuming project's `components.json`.
+Run `pnpm build:static` and serve the `out/` directory over HTTPS. The static export includes the website and all registry files. Set the registry homepage in `scripts/registry.mjs` to your own origin before building a fork. The installation commands on each page use the current site origin.
+
+To use the public Felix UI registry with a project alias, merge this entry into the consuming project's `components.json`.
 
 ```json
 {
   "registries": {
-    "@felix": "http://localhost:3418/r/{name}.json"
+    "@felix": "https://felix-ui.nbr8rcs5kh.workers.dev/r/{name}.json"
   }
 }
 ```
 
-Run `pnpm dlx shadcn@latest add @felix/toolbar`. Replace the local origin with your deployment URL when you share the registry. This alias only applies to projects that configure it.
+Run `pnpm dlx shadcn@latest add @felix/toolbar`. This alias only applies to projects that configure it.
 
 </details>
 

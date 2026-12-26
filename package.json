@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "node scripts/registry.mjs && next dev",
     "build": "node scripts/registry.mjs && next build",
+    "build:static": "FELIX_STATIC_EXPORT=1 pnpm build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "registry": "node scripts/registry.mjs"
