@@ -103,7 +103,57 @@ header nav {
   background: var(--card);
   font-size: 13px;
   color: var(--muted-foreground);
-  margin-right: -12px;
+}
+.repo-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 36px;
+  height: 36px;
+  margin-inline: -4px -12px;
+  font-size: 13px;
+  font-weight: 550;
+}
+.repo-link::before {
+  content: "";
+  width: 18px;
+  height: 18px;
+  background: currentColor;
+  mask: url("/github.svg") center/contain no-repeat;
+}
+.repo-link:hover {
+  color: var(--muted-foreground);
+}
+.site-footer,
+.site-footer :is(p, nav, a) {
+  display: flex;
+  align-items: center;
+}
+.site-footer {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  min-height: 64px;
+  padding-block: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--muted-foreground);
+}
+.site-footer p {
+  gap: 10px;
+}
+.site-footer nav {
+  gap: 20px;
+}
+.site-footer a {
+  min-height: 36px;
+  gap: 2px;
+}
+.site-footer a:hover {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 kbd {
   font: 12px "Inter Variable";
@@ -130,7 +180,7 @@ header button svg {
 }
 .wall {
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  grid-auto-rows: clamp(154px, calc((100svh - 148px) / 4), 218px);
+  grid-auto-rows: clamp(154px, calc((100svh - 212px) / 4), 218px);
   padding: 10px 0 26px;
 }
 .intro {
@@ -346,11 +396,17 @@ aside h3 {
     height: 62px;
   }
   .search-link {
-    margin-right: 0;
-    padding: 8px;
+    width: 36px;
+    height: 36px;
+    justify-content: center;
+    padding: 0;
     background: none;
     border: 0;
   }
+  .repo-link {
+    margin-inline: -8px;
+  }
+  .repo-link span,
   .search-link span,
   kbd {
     display: none;
@@ -368,6 +424,9 @@ aside h3 {
   }
 }
 @media (max-width: 550px) {
+  .site-footer {
+    flex-direction: column;
+  }
   .wall,
   .tiles {
     grid-template-columns: 1fr;
@@ -453,11 +512,11 @@ header .search-link svg {
   .navlink {
     font-size: 12px;
   }
-  header nav {
-    gap: 9px;
+  .repo-link {
+    margin-inline: -5px;
   }
-  .search-link {
-    padding: 4px;
+  header nav {
+    gap: 6px;
   }
 }
 .command-panel {

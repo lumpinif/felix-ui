@@ -1,11 +1,14 @@
 "use client";
 import { MotionConfig } from "motion/react";
 import { ShapeProvider } from "@/lib/shape-context";
-import { Sun, Moon } from "lucide-react";
+import { ArrowUpRight, Sun, Moon } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ComponentSearch } from "./search";
 import { Button } from "./ui/button";
+
+const repository = "https://github.com/lumpinif/felix-ui";
+
 export function Frame({ children }: { children: React.ReactNode }) {
   const page = usePathname();
   function toggle() {
@@ -31,6 +34,15 @@ export function Frame({ children }: { children: React.ReactNode }) {
               Components
             </Link>
             <ComponentSearch />
+            <a
+              className="repo-link"
+              href={repository}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Felix UI on GitHub"
+            >
+              <span>GitHub</span>
+            </a>
             <Button
               size="icon"
               variant="ghost"
@@ -43,6 +55,33 @@ export function Frame({ children }: { children: React.ReactNode }) {
           </nav>
         </header>
         {children}
+        <footer className="wrap site-footer">
+          <p>
+            Built by Felix Lu
+            <a
+              href="https://x.com/felixlu1018"
+              target="_blank"
+              rel="noreferrer"
+            >
+              @felixlu1018 on X <ArrowUpRight size={13} aria-hidden="true" />
+            </a>
+          </p>
+          <nav aria-label="Project links">
+            <a href={repository} target="_blank" rel="noreferrer">
+              GitHub
+            </a>
+            <a href={repository + "/issues"} target="_blank" rel="noreferrer">
+              Issues
+            </a>
+            <a
+              href={repository + "/blob/main/LICENSE"}
+              target="_blank"
+              rel="noreferrer"
+            >
+              MIT License
+            </a>
+          </nav>
+        </footer>
       </ShapeProvider>
     </MotionConfig>
   );
