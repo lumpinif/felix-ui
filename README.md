@@ -1,4 +1,4 @@
-<a href="https://felix-ui.nbr8rcs5kh.workers.dev/components">
+<a href="https://felixui.com/components">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./docs/images/overview-dark.png">
     <img src="./docs/images/overview-light.png" width="100%" alt="Felix UI — Compact React components built on Base UI. Browse the component gallery.">
@@ -6,8 +6,8 @@
 </a>
 
 <p align="center">
-  <a href="https://felix-ui.nbr8rcs5kh.workers.dev"><strong>Website</strong></a> &nbsp; · &nbsp;
-  <a href="https://felix-ui.nbr8rcs5kh.workers.dev/components">Playground</a> &nbsp; · &nbsp;
+  <a href="https://felixui.com"><strong>Website</strong></a> &nbsp; · &nbsp;
+  <a href="https://felixui.com/components">Playground</a> &nbsp; · &nbsp;
   <a href="#installation">Installation</a> &nbsp; · &nbsp;
   <a href="#components">Components</a> &nbsp; · &nbsp;
   <a href="./LICENSE">MIT</a>
@@ -19,17 +19,17 @@
 
 ## Quick start
 
-Open [the component catalog](https://felix-ui.nbr8rcs5kh.workers.dev/components) and press <kbd>⌘</kbd> <kbd>K</kbd> or <kbd>Ctrl</kbd> <kbd>K</kbd> to search. In a [shadcn project](https://ui.shadcn.com/docs/installation), install a component directly from the [public registry](https://felix-ui.nbr8rcs5kh.workers.dev/r/registry.json).
+Open [the component catalog](https://felixui.com/components) and press <kbd>⌘</kbd> <kbd>K</kbd> or <kbd>Ctrl</kbd> <kbd>K</kbd> to search. In a [shadcn project](https://ui.shadcn.com/docs/installation), install a component directly from the [public registry](https://felixui.com/r/registry.json).
 
 ```sh
-npx shadcn@latest add https://felix-ui.nbr8rcs5kh.workers.dev/r/button.json
+npx shadcn@latest add https://felixui.com/r/button.json
 ```
 
 [Import the shared theme](#installation) once per project.
 
 ## Playground
 
-Try [Sidebar](https://felix-ui.nbr8rcs5kh.workers.dev/components/sidebar). Switch folders, drag the divider to collapse the labels, then compare **Flat**, **Floating**, and **Inset** layouts. Open **Code** to inspect the example or **Reset** to start over.
+Try [Sidebar](https://felixui.com/components/sidebar). Switch folders, drag the divider to collapse the labels, then compare **Flat**, **Floating**, and **Inset** layouts. Open **Code** to inspect the example or **Reset** to start over.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./docs/images/playground-dark.png">
@@ -41,7 +41,7 @@ Try [Sidebar](https://felix-ui.nbr8rcs5kh.workers.dev/components/sidebar). Switc
 In a **React 19** project with **Tailwind CSS 4** and [shadcn configured](https://ui.shadcn.com/docs/installation), run the following command to install the toolbar.
 
 ```sh
-pnpm dlx shadcn@latest add https://felix-ui.nbr8rcs5kh.workers.dev/r/toolbar.json
+pnpm dlx shadcn@latest add https://felixui.com/r/toolbar.json
 ```
 
 The CLI adds the component, a working example, shared utilities, and license files under your components directory. With the default aliases, import the theme once in `app/globals.css`. Adjust the relative path if your folders differ.
@@ -116,7 +116,7 @@ To use the public Felix UI registry with a project alias, merge this entry into 
 ```json
 {
   "registries": {
-    "@felix": "https://felix-ui.nbr8rcs5kh.workers.dev/r/{name}.json"
+    "@felix": "https://felixui.com/r/{name}.json"
   }
 }
 ```

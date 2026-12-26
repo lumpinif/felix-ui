@@ -112,7 +112,7 @@ for (const item of catalog) {
 const registry = registrySchema.parse({
   $schema: "https://ui.shadcn.com/schema/registry.json",
   name: "felix-ui",
-  homepage: "https://felix-ui.nbr8rcs5kh.workers.dev",
+  homepage: "https://felixui.com",
   items: index,
 });
 writeFileSync(output + "/registry.json", JSON.stringify(registry, null, 2) + "\n");
